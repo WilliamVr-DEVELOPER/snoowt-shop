@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnooWT Shop — Recargas, Armas de Duelo y Streaming</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Orbitron (logo geométrico legible) y Plus Jakarta Sans (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-top: #050507;
+      --bg-mid: #120306;
+      --bg-bottom: #050507;
+      --neon-red: #ff1a3c;
+      --neon-red-soft: #ff2a4b;
+      --crimson-dark: #dc2626;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 50% 14%, rgba(255, 26, 60, 0.2) 0%, rgba(18, 3, 6, 0.94) 44%, var(--bg-bottom) 88%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 38%, var(--bg-bottom) 100%);
+      background-attachment: fixed;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Logo principal geométrico cromado Y2K: alta legibilidad y encuadre responsivo */
+    .chrome-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+      font-size: clamp(2.15rem, 11vw, 3.6rem);
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f8fafc 32%,
+        #cbd5e1 52%,
+        #ffffff 72%,
+        #fca5a5 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter:
+        drop-shadow(0 0 1px rgba(255, 42, 75, 0.95))
+        drop-shadow(0 0 14px rgba(255, 26, 60, 0.55))
+        drop-shadow(0 6px 14px rgba(0, 0, 0, 0.9));
+    }
+
+    .chrome-logo-sub {
+      display: block;
+      margin-top: 0.22em;
+      font-size: clamp(1.35rem, 6.2vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: 0.34em;
+      padding-left: 0.34em; /* Centra visualmente el letter-spacing */
+      background: linear-gradient(90deg, #ff2a4b 0%, #ff5c77 50%, #ff1a3c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 12px rgba(255, 26, 60, 0.65));
+    }
+
+    /* Animación de estrellas / destellos de 4 puntas */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.82) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.18) rotate(10deg); }
+    }
+
+    .sparkle {
+      position: absolute;
+      pointer-events: none;
+      animation: twinkle var(--dur, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Glassmorphism oscuro con borde rojo translúcido y brillo al tocar/hover */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(18, 6, 8, 0.85) 0%, rgba(255, 26, 60, 0.05) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 45, 85, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-card:hover,
+    .glass-card:active {
+      transform: translateY(-2px);
+      border-color: rgba(255, 26, 60, 0.9);
+      box-shadow:
+        0 8px 26px -6px rgba(255, 26, 60, 0.45),
+        inset 0 0 12px rgba(255, 26, 60, 0.12);
+    }
+
+    .nav-pill {
+      background: rgba(12, 3, 5, 0.78);
+      border: 1px solid rgba(255, 45, 85, 0.28);
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover,
+    .nav-pill:active {
+      background: rgba(255, 26, 60, 0.22);
+      border-color: #ff1a3c;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 26, 60, 0.4);
+    }
+
+    /* Botones principales en rojo neón con resplandor */
+    .neon-btn {
+      background: linear-gradient(90deg, #dc2626 0%, #ff1a3c 55%, #ff2d55 100%);
+      box-shadow: 0 6px 26px rgba(255, 26, 60, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .neon-btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 10px 32px rgba(255, 26, 60, 0.75);
+      filter: brightness(1.08);
+    }
+
+    .neon-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Evitar que la barra fija tape los títulos al hacer scroll */
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-[#ff1a3c] selection:text-white">
+
+  <!-- Capa de destellos/estrellas rojas y plateadas animadas en el fondo -->
+  <div id="sparkles-bg" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+  <!-- Barra de navegación superior fija (sticky) -->
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#050507]/80 border-b border-[#ff1a3c]/20">
+    <nav class="max-w-md mx-auto px-3 py-3 flex flex-wrap items-center justify-center gap-2">
+      <a href="#recargas" class="nav-pill rounded-full px-4 py-1.5 text-sm font-medium text-red-50/90 whitespace-nowrap">
+        Recargas
+      </a>
+      <a href="#armas" class="nav-pill rounded-full px-4 py-1.5 text-sm font-medium text-red-50/90 whitespace-nowrap">
+        Armas de duelo
+      </a>
+      <a href="#streaming" class="nav-pill rounded-full px-4 py-1.5 text-sm font-medium text-red-50/90 whitespace-nowrap">
+        Streaming
+      </a>
+      <a href="#comunidad" class="nav-pill rounded-full px-4 py-1.5 text-sm font-medium text-red-50/90 whitespace-nowrap">
+        Comunidad
+      </a>
+    </nav>
+  </header>
+
+  <!-- Contenido principal (mobile-first) -->
+  <main class="relative z-10 max-w-md mx-auto px-4 pb-28">
+
+    <!-- Sección Hero -->
+    <section class="pt-9 pb-12 text-center relative">
+      <!-- Destellos decorativos sutiles fuera del área del texto -->
+      <svg class="sparkle w-5 h-5 text-white/80 top-6 left-2" style="--dur:3.2s" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+      </svg>
+      <svg class="sparkle w-6 h-6 text-[#ff2a4b]/90 top-4 right-2" style="--dur:4.1s; --delay:0.6s" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+      </svg>
+      <svg class="sparkle w-4 h-4 text-red-200/75 bottom-24 right-4" style="--dur:2.8s; --delay:1.2s" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+      </svg>
+
+      <!-- Logo geométrico cromado encuadrado en 2 líneas -->
+      <div class="relative w-full max-w-[92%] mx-auto px-2 py-4 select-none rounded-3xl bg-[#050507]/35 border border-[#ff1a3c]/15 shadow-[0_0_40px_-15px_rgba(255,26,60,0.45)]">
+        <h1 id="store-logo" class="chrome-logo text-center break-words">
+          SnooWT<span class="chrome-logo-sub">SHOP</span>
+        </h1>
+        <!-- Línea brillante roja neón debajo del logo -->
+        <div class="h-[2px] w-40 mx-auto mt-4 rounded-full bg-gradient-to-r from-transparent via-[#ff2a4b] to-transparent shadow-[0_0_12px_#ff1a3c]"></div>
+      </div>
+
+      <p id="store-subtitle" class="mt-6 text-base text-red-50/85 max-w-xs mx-auto leading-relaxed">
+        Recargas, armas de duelo y streaming al mejor precio. Entrega rápida por WhatsApp.
+      </p>
+
+      <div class="mt-7">
+        <a id="hero-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+           class="neon-btn inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-base font-bold text-white tracking-wide">
+          Comprar por WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- Sección: Recargas -->
+    <section id="recargas" class="py-8">
+      <h2 class="text-3xl font-extrabold tracking-tight text-white">Recargas</h2>
+      <div class="w-16 h-1 bg-[#ff1a3c] rounded-full mt-2 shadow-[0_0_12px_#ff1a3c]"></div>
+      <p class="mt-3 text-sm text-red-100/65">Toca un precio para pedirlo por WhatsApp.</p>
+      
+      <div id="container-recargas" class="mt-6 space-y-7"></div>
+    </section>
+
+    <!-- Sección: Armas de duelo -->
+    <section id="armas" class="py-8">
+      <h2 class="text-3xl font-extrabold tracking-tight text-white">Armas de duelo</h2>
+      <div class="w-16 h-1 bg-[#ff1a3c] rounded-full mt-2 shadow-[0_0_12px_#ff1a3c]"></div>
+      <p class="mt-3 text-sm text-red-100/65">Toca un precio para pedirlo por WhatsApp.</p>
+
+      <div id="container-armas" class="mt-5 grid grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- Sección: Streaming -->
+    <section id="streaming" class="py-8">
+      <h2 class="text-3xl font-extrabold tracking-tight text-white">Streaming</h2>
+      <div class="w-16 h-1 bg-[#ff1a3c] rounded-full mt-2 shadow-[0_0_12px_#ff1a3c]"></div>
+      <p class="mt-3 text-sm text-red-100/65">Toca un precio para pedirlo por WhatsApp.</p>
+
+      <div id="container-streaming" class="mt-5 grid grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- Sección: Comunidad -->
+    <section id="comunidad" class="py-8">
+      <h2 class="text-3xl font-extrabold tracking-tight text-white">Comunidad</h2>
+      <div class="w-16 h-1 bg-[#ff1a3c] rounded-full mt-2 shadow-[0_0_12px_#ff1a3c]"></div>
+      <p class="mt-3 text-sm text-red-100/65">Únete para sorteos, stock en vivo y descuentos exclusivos.</p>
+
+      <div id="container-comunidad" class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="mt-8 pt-6 border-t border-[#ff1a3c]/20 text-center text-xs text-red-100/50 space-y-1">
+      <p id="footer-brand" class="font-semibold text-red-200/80">SnooWT Shop</p>
+      <p>Entrega rápida y atención personalizada por WhatsApp.</p>
+    </footer>
+  </main>
+
+  <!-- Botón flotante fijo de WhatsApp -->
+  <a id="floating-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+     aria-label="Contactar por WhatsApp"
+     class="neon-btn fixed bottom-5 right-5 z-40 rounded-full px-5 py-3.5 font-bold text-sm text-white flex items-center gap-2">
+    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.93.55 3.74 1.5 5.27L2 22l4.86-1.45A9.96 9.96 0 0012.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2zm5.82 14.12c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.66-.61-2.92-1.26-4.82-4.21-4.97-4.4-.15-.2-1.19-1.58-1.19-3.02 0-1.44.75-2.15 1.02-2.44.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+    WhatsApp
+  </a>
+
+  <!-- CONFIGURACIÓN Y LÓGICA -->
+  <script>
+    /**
+     * =========================================================
+     * CONFIGURACIÓN EDITABLE DE TU TIENDA (SnooWT Shop)
+     * Cambia aquí tu número de WhatsApp, nombre, moneda y precios.
+     * =========================================================
+     */
+    const CONFIG = {
+      whatsappNumber: "51999999999", // Código de país (51 Perú) + tu número sin espacios ni "+"
+      storeName: "SnooWT Shop",
+      logoLine1: "SnooWT",
+      logoLine2: "Shop",
+      subtitle: "Recargas, armas de duelo y streaming al mejor precio. Entrega rápida por WhatsApp.",
+      currency: "S/",
+      defaultMessage: "Hola SnooWT Shop, quiero hacer un pedido.",
+
+      // Sección Recargas (organizada por subcategorías)
+      recargas: [
+        {
+          subcategory: "Robux",
+          items: [
+            { name: "100 Robux", price: "4.00", tag: "Entrega rápida" },
+            { name: "300 Robux", price: "11.00", tag: "Popular" },
+            { name: "500 Robux", price: "18.00", tag: "Mejor valor" },
+            { name: "1000 Robux", price: "35.00", tag: "Pack pro" }
+          ]
+        },
+        {
+          subcategory: "Diamantes Free Fire",
+          items: [
+            { name: "110 Diamantes", price: "4.50", tag: "ID Directo" },
+            { name: "341 Diamantes", price: "13.00", tag: "ID Directo" },
+            { name: "572 Diamantes", price: "21.00", tag: "Más pedido" },
+            { name: "1166 Diamantes", price: "40.00", tag: "Pack ahorro" }
+          ]
+        }
+      ],
+
+      // Sección Armas de duelo
+      armas: [
+        { name: "Pack Duelo Básico", price: "8.00", tag: "2 items" },
+        { name: "Skin Épica Random", price: "12.00", tag: "Garantizado" },
+        { name: "Cuchillo Premium", price: "18.00", tag: "Edición limitada" },
+        { name: "Combo Duelo Pro", price: "28.00", tag: "Top ventas" }
+      ],
+
+      // Sección Streaming
+      streaming: [
+        { name: "Netflix (1 perfil)", price: "12.00", tag: "30 días · HD" },
+        { name: "Spotify Premium", price: "9.00", tag: "30 días · Sin anuncios" },
+        { name: "Disney+ Premium", price: "10.00", tag: "30 días · Full HD" },
+        { name: "HBO Max", price: "8.00", tag: "30 días · Estable" }
+      ],
+
+      // Sección Comunidad
+      comunidad: [
+        { label: "Grupo de WhatsApp", url: "https://chat.whatsapp.com/", badge: "Stock en vivo" },
+        { label: "Servidor de Discord", url: "https://discord.com/", badge: "Sorteos" },
+        { label: "Síguenos en TikTok", url: "https://www.tiktok.com/", badge: "Pruebas y clips" }
+      ]
+    };
+
+    // Construye el enlace directo a WhatsApp con el mensaje codificado
+    function buildWaLink(message) {
+      return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    // Crea el HTML de cada tarjeta de producto
+    function createProductCard(item, categoryLabel) {
+      const msg = `Hola ${CONFIG.storeName}, quiero pedir: ${item.name} (${categoryLabel}) a ${CONFIG.currency} ${item.price}.`;
+      const a = document.createElement("a");
+      a.href = buildWaLink(msg);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "glass-card rounded-2xl p-4 flex flex-col justify-between text-left group";
+
+      a.innerHTML = `
+        <div>
+          <span class="inline-block text-[11px] font-medium text-red-200/85 bg-[#ff1a3c]/15 border border-[#ff1a3c]/30 rounded-full px-2.5 py-0.5 mb-2">
+            ${item.tag || "Disponible"}
+          </span>
+          <h4 class="text-sm sm:text-base font-semibold text-white/95 group-hover:text-red-100 leading-snug">
+            ${item.name}
+          </h4>
+        </div>
+        <div class="mt-3 pt-2 border-t border-white/10 flex items-baseline justify-between">
+          <span class="text-xl font-extrabold text-[#ff2d55] tracking-tight drop-shadow-[0_0_8px_rgba(255,26,60,0.45)]">
+            ${CONFIG.currency} ${item.price}
+          </span>
+          <span class="text-xs text-red-200/60 group-hover:text-[#ff2d55] transition-colors">Pedir →</span>
+        </div>
+      `;
+      return a;
+    }
+
+    // Genera estrellas/destellos aleatorios en rojo neón y blanco plateado
+    function renderSparkles() {
+      const container = document.getElementById("sparkles-bg");
+      const total = 14;
+      for (let i = 0; i < total; i++) {
+        const size = Math.floor(Math.random() * 10) + 6;
+        const top = Math.random() * 100;
+        const left = Math.random() * 100;
+        const dur = (Math.random() * 3.5 + 2.5).toFixed(1);
+        const delay = (Math.random() * 3).toFixed(1);
+        const color = i % 2 === 0 ? "#ff1a3c" : "#f3f4f6";
+
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", color);
+        svg.setAttribute("class", "sparkle");
+        svg.style.width = `${size}px`;
+        svg.style.height = `${size}px`;
+        svg.style.top = `${top}%`;
+        svg.style.left = `${left}%`;
+        svg.style.setProperty("--dur", `${dur}s`);
+        svg.style.setProperty("--delay", `${delay}s`);
+        svg.style.opacity = "0.4";
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", "M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z");
+        svg.appendChild(path);
+        container.appendChild(svg);
+      }
+    }
+
+    // Inicializa la página usando CONFIG
+    function initStore() {
+      document.title = `${CONFIG.storeName} — Catálogo`;
+      document.getElementById("store-logo").innerHTML = `${CONFIG.logoLine1}<span class="chrome-logo-sub">${CONFIG.logoLine2}</span>`;
+      document.getElementById("store-subtitle").textContent = CONFIG.subtitle;
+      document.getElementById("footer-brand").textContent = CONFIG.storeName;
+
+      const mainWaUrl = buildWaLink(CONFIG.defaultMessage);
+      document.getElementById("hero-wa-btn").href = mainWaUrl;
+      document.getElementById("floating-wa-btn").href = mainWaUrl;
+
+      // Renderizar Recargas
+      const recargasContainer = document.getElementById("container-recargas");
+      CONFIG.recargas.forEach(group => {
+        const block = document.createElement("div");
+        const heading = document.createElement("h3");
+        heading.className = "text-lg font-bold text-[#ff2d55] mb-3";
+        heading.textContent = group.subcategory;
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-2 gap-3.5";
+        group.items.forEach(item => {
+          grid.appendChild(createProductCard(item, group.subcategory));
+        });
+
+        block.appendChild(heading);
+        block.appendChild(grid);
+        recargasContainer.appendChild(block);
+      });
+
+      // Renderizar Armas de duelo
+      const armasContainer = document.getElementById("container-armas");
+      CONFIG.armas.forEach(item => {
+        armasContainer.appendChild(createProductCard(item, "Armas de duelo"));
+      });
+
+      // Renderizar Streaming
+      const streamingContainer = document.getElementById("container-streaming");
+      CONFIG.streaming.forEach(item => {
+        streamingContainer.appendChild(createProductCard(item, "Streaming"));
+      });
+
+      // Renderizar Comunidad
+      const comunidadContainer = document.getElementById("container-comunidad");
+      CONFIG.comunidad.forEach(link => {
+        const a = document.createElement("a");
+        a.href = link.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "glass-card rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-1.5";
+        a.innerHTML = `
+          <span class="text-sm font-bold text-white">${link.label}</span>
+          <span class="text-[11px] font-medium text-[#ff2d55]">${link.badge}</span>
+        `;
+        comunidadContainer.appendChild(a);
+      });
+
+      renderSparkles();
+    }
+
+    initStore();
+  </script>
+</body>
+</html>
